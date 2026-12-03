@@ -10,8 +10,8 @@ def insert_frozen(u, frozen_mask):
     Returns:
     np.ndarray: An array of size N with the K bits from u placed in the non-frozen positions, and zeros in the frozen positions.
     """
-    v = np.zeros(u.shape[:-1] + (frozen_mask.size,), dtype=np.uint8) // Create an array of zeros with the same shape as u, but with the last dimension equal to the size of frozen_mask
-    v[..., ~frozen_mask] = u // Place the K bits from u into the non-frozen positions of v
+    v = np.zeros(u.shape[:-1] + (frozen_mask.size,), dtype=np.uint8) # Create an array of zeros with the same shape as u, but with the last dimension equal to the size of frozen_mask
+    v[..., ~frozen_mask] = u # Place the K bits from u into the non-frozen positions of v
     return v
 
 def polar_encode(masked_bits):
@@ -22,10 +22,10 @@ def polar_encode(masked_bits):
     np.ndarray: The encoded array of size N (or frames, N) after applying the polar transformation.
     """
     encoded_msg = masked_bits.copy()
-    N = encoded_msg.shape[-1] // N is the length of the last dimension of x, which represent the number of bits to be encoded.
+    N = encoded_msg.shape[-1] # N is the length of the last dimension of x, which represent the number of bits to be encoded.
     half = 1
     while half < N:
-        encoded_msg = encoded_msg.reshape(encoded_msg.shape[:-1] + (N // (2 * half), 2, half)) // Reshape the array to prepare for the butterfly operation
+        encoded_msg = encoded_msg.reshape(encoded_msg.shape[:-1] + (N // (2 * half), 2, half)) # Reshape the array to prepare for the butterfly operation
         encoded_msg[..., 0, :] ^= encoded_msg[..., 1, :]          # upper ^= lower
         encoded_msg = encoded_msg.reshape(encoded_msg.shape[:-3] + (N,))
         half *= 2
