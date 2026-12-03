@@ -1,4 +1,5 @@
 # construction.py
+# This module contains functions for constructing polar codes, including calculating Bhattacharyya parameters and generating frozen bit masks.
 import numpy as np
 
 def bhattacharyya_bec(N, z0):
